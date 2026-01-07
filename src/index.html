@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <base target="_top">
+  <?!= include('src/app.css'); ?>
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+  <div id="app-container">
+    <!-- Sidebar -->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <button id="new-chat-btn" class="primary-btn">
+          <i class="material-icons">add</i> New Chat
+        </button>
+      </div>
+      <div id="history-list">
+        <!-- Conversation items will go here -->
+        <div class="loading-small">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div id="main-chat">
+      <header id="chat-header">
+        <button id="toggle-sidebar" class="icon-btn mobile-only"><i class="material-icons">menu</i></button>
+        <h2 id="chat-title">New Chat</h2>
+        <div class="actions">
+          <button id="delete-chat-btn" class="icon-btn" title="Delete Conversation"><i
+              class="material-icons">delete</i></button>
+        </div>
+      </header>
+
+      <div id="messages-container">
+        <!-- Messages will go here -->
+        <div id="welcome-message" class="message system">
+          <div class="bubble">Start a conversation!</div>
+        </div>
+      </div>
+
+      <div id="input-area">
+        <div id="attachment-preview" class="hidden"></div>
+        <div class="input-wrapper">
+          <input type="file" id="file-input" accept="image/*,application/pdf" hidden>
+          <button id="attach-btn" class="icon-btn" title="Attach file">
+            <i class="material-icons">attach_file</i>
+          </button>
+          <textarea id="message-input" placeholder="Type a message..." rows="1"></textarea>
+          <button id="send-btn" class="icon-btn send-btn" disabled>
+            <i class="material-icons">send</i>
+          </button>
+        </div>
+        <div id="error-banner" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Templates -->
+  <template id="tmpl-message-user">
+    <div class="message user">
+      <div class="bubble"></div>
+    </div>
+  </template>
+
+  <template id="tmpl-message-assistant">
+    <div class="message assistant">
+      <div class="bubble"></div>
+      <div class="citations hidden"></div>
+    </div>
+  </template>
+
+  <template id="tmpl-history-item">
+    <div class="history-item">
+      <span class="title"></span>
+      <span class="date"></span>
+    </div>
+  </template>
+
+  <?!= include('src/app.js'); ?>
+</body>
+
+</html>
